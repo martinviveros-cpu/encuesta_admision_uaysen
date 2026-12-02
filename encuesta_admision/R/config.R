@@ -4,7 +4,7 @@
 # "Secrets / Variables" en Posit Connect Cloud). Nunca se escribe en el código.
 # =============================================================================
 
-APP_VERSION <- "0.1.0"
+APP_VERSION <- "0.2.0"
 
 # Almacenamiento: "local" (CSV en respuestas/) o "gsheet" (Google Sheets)
 BACKEND <- Sys.getenv("ENCUESTA_BACKEND", "local")

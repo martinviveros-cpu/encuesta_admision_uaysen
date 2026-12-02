@@ -1,37 +1,73 @@
-/* Estilos para tablets: letra grande, alto contraste y botones fáciles de tocar */
+/* =============================================================================
+   Estilos para tablets: letra grande, alto contraste y opciones fáciles de tocar.
+   Toda la caja de cada opción es el <label>, así responde en cualquier punto.
+   ============================================================================= */
 body { background: #F4F7F8; color: #1B1B1B; }
-.encuesta { max-width: 820px; margin: 0 auto; padding: 16px 20px 40px; }
+.encuesta { max-width: 860px; margin: 0 auto; padding: 16px 20px 40px; }
 .encabezado { font-weight: 700; color: #00566B; font-size: 1.1rem; margin-bottom: 12px; }
 .encuesta h1 { font-size: 2rem; font-weight: 700; }
 .encuesta h2 { font-size: 1.7rem; font-weight: 700; margin-bottom: .5rem; }
-.encuesta label, .encuesta .control-label, .pregunta-texto { font-size: 1.3rem; font-weight: 600; }
-.ayuda { color: #444; }
+.encuesta .control-label { font-size: 1.3rem; font-weight: 600; margin-bottom: 10px; }
+.ayuda { color: #333; }
 .actividad { background: #fff; border-left: 6px solid #00566B; padding: 12px 16px; }
-.pregunta { background: #fff; border-radius: 12px; padding: 16px; margin: 14px 0; }
 
-/* Radios y casillas como botones grandes */
-.encuesta .radio-inline, .encuesta .checkbox { margin: 6px 8px 6px 0; }
-.encuesta .shiny-input-radiogroup .radio-inline,
-.encuesta .shiny-input-radiogroup .radio,
-.encuesta .shiny-input-checkboxgroup .checkbox {
-  display: inline-block; border: 2px solid #00566B; border-radius: 10px;
-  padding: 10px 16px; min-width: 64px; background: #fff; font-size: 1.25rem;
-}
-.encuesta .shiny-input-checkboxgroup .checkbox { display: block; }
-.encuesta input[type=radio], .encuesta input[type=checkbox] {
-  position: static !important; margin: 0 10px 0 4px !important; transform: scale(1.5);
-  vertical-align: middle; }
-.encuesta .radio-inline, .encuesta .checkbox label { padding-left: 0 !important; }
-.escala-etiquetas { display: flex; justify-content: space-between; color: #444; font-size: 1rem; }
+/* Preguntas de evaluación */
+fieldset.pregunta { background: #fff; border-radius: 12px; padding: 16px; margin: 14px 0; }
+.escala-etiquetas { display: flex; justify-content: space-between; color: #333;
+                    font-size: 1rem; margin-top: 6px; }
 
-.form-control, .selectize-input { font-size: 1.25rem !important; min-height: 52px; }
+/* ---- Opciones como botones: el borde va en el label (zona táctil completa) -- */
+.encuesta .shiny-input-radiogroup .shiny-options-group,
+.encuesta .shiny-input-checkboxgroup .shiny-options-group {
+  display: flex; flex-wrap: wrap; gap: 10px; }
+.encuesta .shiny-options-group .radio,
+.encuesta .shiny-options-group .checkbox { margin: 0; padding: 0; }
+.encuesta .shiny-options-group .radio-inline,
+.encuesta .shiny-options-group .radio > label,
+.encuesta .shiny-options-group .checkbox > label {
+  display: flex; align-items: center; gap: 12px; margin: 0;
+  min-height: 56px; padding: 10px 18px !important;
+  border: 2px solid #00566B; border-radius: 10px; background: #fff;
+  font-size: 1.25rem; line-height: 1.25; cursor: pointer; }
+.encuesta .shiny-options-group input[type=radio],
+.encuesta .shiny-options-group input[type=checkbox] {
+  position: static !important; flex: 0 0 auto; margin: 0 !important;
+  width: 24px; height: 24px; accent-color: #00566B; }
+.encuesta .shiny-options-group label:has(input:checked) { background: #E3F0F3; border-width: 3px; }
+.encuesta .shiny-options-group label:focus-within { outline: 3px solid #E0A526; outline-offset: 2px; }
+
+/* Escala 1 a 7: siempre las 7 opciones en una fila */
+.escala .shiny-options-group { display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px !important; }
+.escala .radio-inline { justify-content: center; padding: 10px 4px !important; gap: 8px !important; }
+
+/* Carreras en dos columnas cuando hay espacio; el texto largo no pasa bajo la casilla */
+.lista-carreras .shiny-options-group { display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+
+/* Campos y lista de colegios con la misma letra que el resto */
+.form-control, .selectize-input, .selectize-input input,
+.selectize-dropdown, .selectize-dropdown .option { font-size: 1.25rem !important; }
+.form-control, .selectize-input { min-height: 52px; }
+.selectize-dropdown .option { padding: 10px 12px; }
+.selectize-dropdown .no-results { padding: 10px 12px; color: #8A1C12; }
+
+/* Botones, alertas y confirmación */
 .btn-grande { font-size: 1.35rem; padding: 14px 28px; border-radius: 12px; margin-top: 12px; }
 .botonera { display: flex; justify-content: space-between; gap: 12px; }
 .alerta { background: #FDECEA; color: #8A1C12; border-left: 6px solid #C62828;
           padding: 12px 16px; margin: 12px 0; font-size: 1.2rem; }
+.aviso-campo { color: #8A1C12; font-size: 1.1rem; margin: -8px 0 12px; }
 .autorizacion { background: #FFF8E1; padding: 12px 16px; border-radius: 10px; }
+.autorizacion .checkbox label { font-size: 1.25rem; display: flex; align-items: center; gap: 12px; }
+.autorizacion input[type=checkbox] { position: static !important; margin: 0 !important;
+                                     width: 24px; height: 24px; }
 .confirmacion { background: #E8F5E9; border-left: 8px solid #2E7D32; padding: 24px; margin-bottom: 16px; }
 .pie { margin-top: 32px; text-align: center; font-size: 1rem; }
-.encuesta .shiny-input-checkboxgroup .shiny-options-group {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
-.encuesta .shiny-input-checkboxgroup .checkbox { margin: 0; }
+
+@media (max-width: 600px) {
+  .escala .radio-inline { font-size: 1.05rem; padding: 8px 2px !important; flex-direction: column; gap: 4px !important; }
+}
+
+/* Shiny limita los controles a 300 px de ancho: en la encuesta usan todo el ancho */
+.encuesta .shiny-input-container:not(.shiny-input-container-inline) { width: 100%; }

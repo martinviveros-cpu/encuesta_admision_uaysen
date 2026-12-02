@@ -8,8 +8,6 @@
 #
 # Antes de correrla: source("01_preparar_catalogos.R") una vez.
 # =============================================================================
-#install.packages("shinyjs")
-#install.packages("bslib")
 
 library(shiny)
 library(bslib)
@@ -34,9 +32,8 @@ actividad_desde_url <- function(qs) {
   rbd_url <- qs$rbd
   if (is.null(rbd_url) || !rbd_url %in% catalogos$colegios$rbd) return(list())
   fila  <- catalogos$colegios[rbd == rbd_url]
-  fecha <- tryCatch(as.Date(qs$fecha), error = function(e) NA)
   list(rbd = rbd_url, colegio = fila$colegio, comuna = fila$comuna,
-       fecha = if (is.null(qs$fecha) || is.na(fecha)) Sys.Date() else fecha)
+       fecha = leer_fecha_enlace(qs$fecha))
 }
 
 es_admin <- function(qs) identical(qs$vista, "admision")
