@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 {
   "version": 1,
   "locale": "es_CL",
@@ -2512,11 +2512,10 @@
       }
     }
   },
-  "files":     {"R/fechas.R": {
+  "files":{     
+      "R/fechas.R": {
       "checksum": "381dffd560e84de378195c2408e5e32d"
-    
-  },
-      
+    },
     ".RData": {
       "checksum": "2f001b6de40449f088cd26e0900378fa"
     },
